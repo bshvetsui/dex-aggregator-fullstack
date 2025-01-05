@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Swap {
+  id              String   @id @default(cuid())
+  userAddress     String
+  fromToken       String
+  toToken         String
+  fromAmount      String
+  toAmount        String
+  chainId         Int
+  txHash          String?
+  status          String   @default("pending")
+  route           Json
+  executedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userAddress])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model LimitOrder {
+  id              String   @id @default(cuid())
+  userAddress     String
+  fromToken       String
+  toToken         String
+  fromAmount      String
+  targetPrice     String
+  filled          Boolean  @default(false)
+  cancelled       Boolean  @default(false)
+  expiresAt       DateTime?
+  filledAt        DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userAddress])
+  @@index([filled])
+  @@index([createdAt])
+}
+
+model Token {
+  id              String   @id @default(cuid())
+  address         String   @unique
+  symbol          String
+  name            String
+  decimals        Int
+  chainId         Int
+  logoUrl         String?
+  verified        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([chainId])
+  @@index([symbol])
+}

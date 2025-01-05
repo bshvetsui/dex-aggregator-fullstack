@@ -1,0 +1,20 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ScheduleModule } from '@nestjs/schedule';
+import { HealthModule } from './modules/health/health.module';
+import { SwapModule } from './modules/swap/swap.module';
+
+@Module({
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    EventEmitterModule.forRoot(),
+    ScheduleModule.forRoot(),
+    HealthModule,
+    SwapModule,
+  ],
+})
+export class AppModule {}
