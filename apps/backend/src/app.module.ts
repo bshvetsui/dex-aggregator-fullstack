@@ -4,6 +4,8 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ScheduleModule } from '@nestjs/schedule';
 import { HealthModule } from './modules/health/health.module';
 import { SwapModule } from './modules/swap/swap.module';
+import { DexModule } from './modules/dex/dex.module';
+import { FlashbotsModule } from './modules/flashbots/flashbots.module';
 
 @Module({
   imports: [
@@ -14,6 +16,8 @@ import { SwapModule } from './modules/swap/swap.module';
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
     HealthModule,
+    DexModule,
+    FlashbotsModule,
     SwapModule,
   ],
 })
