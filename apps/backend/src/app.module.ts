@@ -6,6 +6,7 @@ import { HealthModule } from './modules/health/health.module';
 import { SwapModule } from './modules/swap/swap.module';
 import { DexModule } from './modules/dex/dex.module';
 import { FlashbotsModule } from './modules/flashbots/flashbots.module';
+import { BridgeModule } from './modules/bridge/bridge.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { FlashbotsModule } from './modules/flashbots/flashbots.module';
     HealthModule,
     DexModule,
     FlashbotsModule,
+    BridgeModule,
     SwapModule,
   ],
 })

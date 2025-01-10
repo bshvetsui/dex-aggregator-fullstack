@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body } from '@nestjs/common';
 import { SwapService } from './swap.service';
 import { GetQuoteDto } from './dto/get-quote.dto';
 import { ExecuteSwapDto } from './dto/execute-swap.dto';
+import { CrossChainSwapDto } from './dto/cross-chain-swap.dto';
 
 @Controller('swap')
 export class SwapController {
@@ -22,8 +23,23 @@ export class SwapController {
     return this.swapService.executeSwap(dto);
   }
 
+  @Post('cross-chain/quote')
+  async getCrossChainQuote(@Body() dto: CrossChainSwapDto) {
+    return this.swapService.getCrossChainQuote(dto);
+  }
+
+  @Post('cross-chain/execute')
+  async executeCrossChainSwap(@Body() dto: CrossChainSwapDto) {
+    return this.swapService.executeCrossChainSwap(dto);
+  }
+
   @Get('supported-tokens')
   async getSupportedTokens() {
     return this.swapService.getSupportedTokens();
+  }
+
+  @Get('supported-bridges')
+  async getSupportedBridgeRoutes() {
+    return this.swapService.getSupportedBridgeRoutes();
   }
 }

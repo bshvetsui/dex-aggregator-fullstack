@@ -1,8 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { GetQuoteDto } from './dto/get-quote.dto';
 import { ExecuteSwapDto } from './dto/execute-swap.dto';
+import { CrossChainSwapDto } from './dto/cross-chain-swap.dto';
 import { DexAggregatorService } from '../dex/services/dex-aggregator.service';
 import { FlashbotsService } from '../flashbots/flashbots.service';
+import { BridgeAggregatorService } from '../bridge/services/bridge-aggregator.service';
 
 @Injectable()
 export class SwapService {
@@ -11,6 +13,7 @@ export class SwapService {
   constructor(
     private readonly dexAggregator: DexAggregatorService,
     private readonly flashbotsService: FlashbotsService,
+    private readonly bridgeAggregator: BridgeAggregatorService,
   ) {}
 
   async getQuote(dto: GetQuoteDto) {
@@ -88,6 +91,46 @@ export class SwapService {
     };
   }
 
+  async getCrossChainQuote(dto: CrossChainSwapDto) {
+    this.logger.log(
+      `Getting cross-chain quote from chain ${dto.fromChainId} to ${dto.toChainId}`,
+    );
+
+    // Get bridge quote
+    const bridgeQuote = await this.bridgeAggregator.getBestBridgeQuote({
+      fromChainId: dto.fromChainId,
+      toChainId: dto.toChainId,
+      fromToken: dto.fromToken,
+      toToken: dto.toToken,
+      fromAmount: dto.fromAmount,
+      userAddress: dto.userAddress,
+    });
+
+    return {
+      ...bridgeQuote,
+      route: bridgeQuote.route,
+      totalTime: bridgeQuote.estimatedTime,
+      totalFees: bridgeQuote.fees.totalFee,
+    };
+  }
+
+  async executeCrossChainSwap(dto: CrossChainSwapDto) {
+    this.logger.log(
+      `Executing cross-chain swap from chain ${dto.fromChainId} to ${dto.toChainId}`,
+    );
+
+    const quote = await this.getCrossChainQuote(dto);
+
+    // TODO: Build and submit cross-chain transaction
+
+    return {
+      status: 'submitted',
+      txHash: '0x...', // TODO: Actual tx hash
+      quote,
+      crossChain: true,
+    };
+  }
+
   async getSupportedTokens() {
     // TODO: Fetch from database or token list
     return {
@@ -118,5 +161,9 @@ export class SwapService {
         },
       ],
     };
+  }
+
+  async getSupportedBridgeRoutes() {
+    return this.bridgeAggregator.getSupportedRoutes();
   }
 }
