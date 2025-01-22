@@ -35,6 +35,10 @@ async function bootstrap() {
     }),
   );
 
+  // Global exception filter
+  const { AllExceptionsFilter } = await import('./common/filters/http-exception.filter');
+  app.useGlobalFilters(new AllExceptionsFilter());
+
   const port = process.env.PORT || 4000;
   await app.listen(port, '0.0.0.0');
 
