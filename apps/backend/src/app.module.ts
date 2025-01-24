@@ -9,6 +9,7 @@ import { FlashbotsModule } from './modules/flashbots/flashbots.module';
 import { BridgeModule } from './modules/bridge/bridge.module';
 import { LimitOrdersModule } from './modules/limit-orders/limit-orders.module';
 import { MonitoringModule } from './modules/monitoring/monitoring.module';
+import { WebsocketModule } from './modules/websocket/websocket.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { MonitoringModule } from './modules/monitoring/monitoring.module';
     FlashbotsModule,
     BridgeModule,
     LimitOrdersModule,
+    WebsocketModule,
     SwapModule,
   ],
 })
