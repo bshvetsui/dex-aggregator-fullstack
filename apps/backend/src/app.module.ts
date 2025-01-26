@@ -10,6 +10,7 @@ import { BridgeModule } from './modules/bridge/bridge.module';
 import { LimitOrdersModule } from './modules/limit-orders/limit-orders.module';
 import { MonitoringModule } from './modules/monitoring/monitoring.module';
 import { WebsocketModule } from './modules/websocket/websocket.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { WebsocketModule } from './modules/websocket/websocket.module';
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
     MonitoringModule,
+    AnalyticsModule,
     HealthModule,
     DexModule,
     FlashbotsModule,
