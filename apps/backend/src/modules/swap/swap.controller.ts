@@ -1,12 +1,16 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
 import { SwapService } from './swap.service';
+import { SwapHistoryService } from './swap-history.service';
 import { GetQuoteDto } from './dto/get-quote.dto';
 import { ExecuteSwapDto } from './dto/execute-swap.dto';
 import { CrossChainSwapDto } from './dto/cross-chain-swap.dto';
 
 @Controller('swap')
 export class SwapController {
-  constructor(private readonly swapService: SwapService) {}
+  constructor(
+    private readonly swapService: SwapService,
+    private readonly historyService: SwapHistoryService,
+  ) {}
 
   @Post('quote')
   async getQuote(@Body() dto: GetQuoteDto) {
@@ -41,5 +45,24 @@ export class SwapController {
   @Get('supported-bridges')
   async getSupportedBridgeRoutes() {
     return this.swapService.getSupportedBridgeRoutes();
+  }
+
+  @Get('history/:address')
+  async getUserHistory(
+    @Param('address') address: string,
+    @Query('limit') limit?: string,
+  ) {
+    const limitNum = limit ? parseInt(limit, 10) : 50;
+    return this.historyService.getUserHistory(address, limitNum);
+  }
+
+  @Get('history/:address/stats')
+  async getUserStats(@Param('address') address: string) {
+    return this.historyService.getStats(address);
+  }
+
+  @Get('transaction/:id')
+  async getTransaction(@Param('id') id: string) {
+    return this.historyService.getTransaction(id);
   }
 }
