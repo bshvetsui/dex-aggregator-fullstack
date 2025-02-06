@@ -11,6 +11,7 @@ import { LimitOrdersModule } from './modules/limit-orders/limit-orders.module';
 import { MonitoringModule } from './modules/monitoring/monitoring.module';
 import { WebsocketModule } from './modules/websocket/websocket.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { AnalyticsModule } from './modules/analytics/analytics.module';
     ScheduleModule.forRoot(),
     MonitoringModule,
     AnalyticsModule,
+    NotificationsModule,
     HealthModule,
     DexModule,
     FlashbotsModule,
