@@ -1,15 +1,18 @@
 import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
 import { SwapService } from './swap.service';
 import { SwapHistoryService } from './swap-history.service';
+import { BatchSwapService } from './services/batch-swap.service';
 import { GetQuoteDto } from './dto/get-quote.dto';
 import { ExecuteSwapDto } from './dto/execute-swap.dto';
 import { CrossChainSwapDto } from './dto/cross-chain-swap.dto';
+import { BatchSwapDto } from './dto/batch-swap.dto';
 
 @Controller('swap')
 export class SwapController {
   constructor(
     private readonly swapService: SwapService,
     private readonly historyService: SwapHistoryService,
+    private readonly batchSwapService: BatchSwapService,
   ) {}
 
   @Post('quote')
@@ -64,5 +67,15 @@ export class SwapController {
   @Get('transaction/:id')
   async getTransaction(@Param('id') id: string) {
     return this.historyService.getTransaction(id);
+  }
+
+  @Post('batch/prepare')
+  async prepareBatchSwap(@Body() dto: BatchSwapDto) {
+    return this.batchSwapService.prepareBatchSwap(dto);
+  }
+
+  @Post('batch/execute')
+  async executeBatchSwap(@Body() dto: BatchSwapDto) {
+    return this.batchSwapService.executeBatchSwap(dto);
   }
 }
