@@ -12,6 +12,7 @@ import { MonitoringModule } from './modules/monitoring/monitoring.module';
 import { WebsocketModule } from './modules/websocket/websocket.module';
 import { AnalyticsModule } from './modules/analytics/analytics.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { TokensModule } from './modules/tokens/tokens.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     MonitoringModule,
     AnalyticsModule,
     NotificationsModule,
+    TokensModule,
     HealthModule,
     DexModule,
     FlashbotsModule,
