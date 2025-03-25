@@ -16,6 +16,7 @@ import { TokensModule } from './modules/tokens/tokens.module';
 import { PriceAlertsModule } from './modules/price-alerts/price-alerts.module';
 import { RoutingModule } from './modules/routing/routing.module';
 import { SimulationModule } from './modules/simulation/simulation.module';
+import { PortfolioModule } from './modules/portfolio/portfolio.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { SimulationModule } from './modules/simulation/simulation.module';
     PriceAlertsModule,
     RoutingModule,
     SimulationModule,
+    PortfolioModule,
     HealthModule,
     DexModule,
     FlashbotsModule,
