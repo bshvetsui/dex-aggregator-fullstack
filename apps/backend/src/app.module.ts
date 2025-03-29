@@ -18,6 +18,7 @@ import { RoutingModule } from './modules/routing/routing.module';
 import { SimulationModule } from './modules/simulation/simulation.module';
 import { PortfolioModule } from './modules/portfolio/portfolio.module';
 import { PoolAnalyticsModule } from './modules/pool-analytics/pool-analytics.module';
+import { UserPreferencesModule } from './modules/user-preferences/user-preferences.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { PoolAnalyticsModule } from './modules/pool-analytics/pool-analytics.mod
     SimulationModule,
     PortfolioModule,
     PoolAnalyticsModule,
+    UserPreferencesModule,
     HealthModule,
     DexModule,
     FlashbotsModule,
